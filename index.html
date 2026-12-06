@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <title>Bhavesh's Portfolio</title>
+
+  <!-- Google Fonts: Open Sans 300, 400, 600, 700 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="icon" type="image/png" href="Saturn Favicon.png?v=3" />
+  <link rel="shortcut icon" href="favicon.ico?v=3" />
+  <link rel="apple-touch-icon" href="Saturn Favicon.png?v=3" />
+</head>
+
+<body>
+
+  <!-- ==================== FIXED TOP RIGHT NAVIGATION HUD ==================== -->
+  <header class="top-right-hud" id="top-right-hud">
+    <nav class="top-menu-items" id="top-menu-items" aria-label="Top Menu">
+      <div class="menu-item _0 active" data-page="0" tabindex="0">HOME</div>
+      <div class="menu-item _1" data-page="1" tabindex="0">PORTFOLIO</div>
+      <div class="menu-item _2" data-page="2" tabindex="0">ABOUT</div>
+      <div class="menu-item _3" data-page="3" tabindex="0">CONTACT</div>
+    </nav>
+    <button class="hamburger-menu-btn top-hamburger" id="top-hamburger" type="button" aria-label="Toggle Menu">
+      <b class="_1"></b>
+      <b class="_2"></b>
+      <b class="_3"></b>
+    </button>
+  </header>
+
+  <!-- ==================== FIXED FOOTER HUD (BOTTOM RIGHT) ==================== -->
+  <footer class="footer" id="footer">
+    <div class="copyright" id="footer-copy">&copy; 2026 Bhavesh Dave</div>
+    <div class="fullscreen-btn" id="footer-fs" title="Toggle Fullscreen"></div>
+    <div class="toggle-sound-icon animate" id="footer-sound" title="Sound settings">
+      <div class="sound-icon-bars" id="footer-sound-bars">
+        <b class="bar _1"></b>
+        <b class="bar _2"></b>
+        <b class="bar _3"></b>
+        <b class="bar _4"></b>
+      </div>
+      <div class="sounds-popup" id="sounds-popup">
+        <div class="sounds-popup-inner">
+          <div class="checkbox-wrap is-check" id="f-cb-music">
+            <span class="cb-title">MUSIC</span>
+            <span class="cb-check checked"></span>
+          </div>
+          <div class="checkbox-wrap is-check" id="f-cb-effects">
+            <span class="cb-title">EFFECTS</span>
+            <span class="cb-check checked"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- ==================== LIGHTBOX GALLERY MODAL ==================== -->
+  <div class="gallery-lightbox" id="gallery-lightbox">
+    <div class="prev-btn" id="lightbox-prev" aria-label="Previous Image"></div>
+    <div class="next-btn" id="lightbox-next" aria-label="Next Image"></div>
+    <div class="close-btn-wrap" id="lightbox-close" aria-label="Close Gallery">
+      <div class="close-button"></div>
+    </div>
+    <div class="image-wrap" id="lightbox-img-wrap">
+      <img id="lightbox-img" src="" alt="Gallery Preview" />
+    </div>
+    <div class="thumbs-strip-wrap" id="lightbox-thumbs-wrap">
+      <div class="thumbs-strip-inner" id="lightbox-thumbs-inner"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ROOT VIEWPORT WRAPPER ==================== -->
+  <div id="app-wrap" class="app-wrap unrevealed theme-home">
+
+    <!-- ==================== 1. THE ENTER INTRO SCREEN ==================== -->
+    <div id="intro-screen" class="intro-wrap is-clickable">
+      <div class="headphones-wrap" id="headphones-wrap">
+        <div class="sparkles-container" id="intro-sparkles"></div>
+        <div class="headphone-frame"></div>
+        <div class="ear-cup left"></div>
+        <div class="ear-cup right"></div>
+        <button class="enter-button-wrap" id="btn-enter" type="button" aria-label="Enter Website">
+          <div class="text" id="enter-text">ENTER</div>
+          <div class="sound-icon-bars animate" id="sound-bars">
+            <b class="bar _1"></b>
+            <b class="bar _2"></b>
+            <b class="bar _3"></b>
+            <b class="bar _4"></b>
+          </div>
+        </button>
+      </div>
+      <div class="preferences-wrap">
+        <div class="checkbox-wrap is-check" id="cb-music" role="checkbox" aria-checked="true" tabindex="0">
+          <span class="cb-check checked"></span>
+          <span class="cb-title" id="txt-music">MUSIC</span>
+        </div>
+        <div class="checkbox-wrap is-check" id="cb-effects" role="checkbox" aria-checked="true" tabindex="0">
+          <span class="cb-check checked"></span>
+          <span class="cb-title" id="txt-effects">EFFECTS</span>
+        </div>
+        <div class="checkbox-wrap not-checked" id="cb-fullscreen" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="cb-check"></span>
+          <span class="cb-title" id="txt-fullscreen">FULLSCREEN</span>
+        </div>
+      </div>
+      <div class="description _1" id="desc-1">For best experience, please leave the audio on.</div>
+      <div class="description _2" id="desc-2">You can disable it easily any time.</div>
+    </div>
+
+    <!-- ==================== DEEP SPACE CELESTIAL THEME (SPACE.JS) ==================== -->
+    <div class="space-wrap" id="space-wrap">
+      <div class="scene-rotator-wrap scene_0" id="scene-rotator-wrap">
+        <div class="stars-small-dimmed" id="space-stars-dimmed"></div>
+        <div class="stars-small" id="space-stars-small"></div>
+        <div class="stars-medium" id="space-stars-medium"></div>
+        <div class="stars-big" id="space-stars-big"></div>
+
+        <div class="scene-scale-wrap scene_0" id="scene-scale-wrap">
+          <div class="right-top-galaxy"></div>
+          <div class="left-sun">
+            <div class="left-sun-gradient"></div>
+          </div>
+          <div class="left-planet"></div>
+          <div class="left-planet-sunrise"></div>
+          <div class="right-big-planet"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 2. COSMIC SKY & STARS (ABOVE GROUND 81%) ==================== -->
+    <div class="above-ground" id="above-ground-bg">
+      <div class="sky" id="sky-element"></div>
+
+      <div class="scene-stars" id="scene-stars">
+        <div class="stars-layer _1" id="stars-layer-1"></div>
+        <div class="stars-layer _2" id="stars-layer-2"></div>
+        <div class="stars-layer _3" id="stars-layer-3"></div>
+      </div>
+
+      <!-- Page-Specific Celestial Bodies -->
+      <div class="about-planet" id="about-bg-planet"></div>
+      <div class="about-small-sun" id="about-small-sun"></div>
+      <div class="about-right-planet" id="about-right-planet"></div>
+      <div class="contact-planet" id="contact-bg-planet"></div>
+
+      <!-- Horizon Sun -->
+      <div class="horizon-sun" id="horizon-sun"></div>
+
+      <!-- Launching Spaceships -->
+      <div class="spaceship-wrap big" id="ship-big">
+        <div class="ship-corridor">
+          <div class="ship-wrap big">
+            <div class="ship-top"></div>
+            <div class="ship-bottom"></div>
+            <div class="ship-blaster"></div>
+            <div class="ship-trail"></div>
+          </div>
+        </div>
+        <div class="liftoff-explosion-wrap big">
+          <div class="liftoff-explosion big"></div>
+        </div>
+      </div>
+
+      <div class="spaceship-wrap small" id="ship-small">
+        <div class="ship-corridor">
+          <div class="ship-wrap small">
+            <div class="ship-top"></div>
+            <div class="ship-bottom"></div>
+            <div class="ship-blaster"></div>
+            <div class="ship-trail"></div>
+          </div>
+        </div>
+        <div class="liftoff-explosion-wrap small">
+          <div class="liftoff-explosion small"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 3. GROUND (19% HEIGHT) ==================== -->
+    <div class="ground" id="ground-element"></div>
+
+    <!-- ==================== 4. MOUNTAINS & TOP-RIGHT HUD ==================== -->
+    <div class="above-ground foreground" id="above-ground-fg">
+      <!-- 5 Polygonal Mountain Peaks -->
+      <div class="mountains" id="mountains">
+        <div class="mountain m1"></div>
+        <div class="mountain m2"></div>
+        <div class="mountain m3"></div>
+        <div class="mountain m4"></div>
+        <div class="mountain m5"></div>
+      </div>
+    </div>
+
+
+
+    <!-- ==================== 5. PAGE VIEWS ==================== -->
+    <main class="pages-viewport" id="pages-viewport">
+
+      <!-- PAGE 0: HOME (THE SPACE MACHINE) -->
+      <section class="page-view active" id="page-home">
+        <div class="city" id="city">
+          <div class="building b1"><span class="beacon"></span></div>
+          <div class="building b2"></div>
+          <div class="building b3"><span class="beacon"></span></div>
+          <div class="building b4"></div>
+          <div class="building b5"></div>
+          <div class="building b6"><span class="beacon"></span></div>
+        </div>
+        <div class="home-machine-wrap" id="home-machine-wrap">
+          <div class="menu-wrap" id="center-menu-wrap"></div>
+          <div class="main-block">
+            <div class="main-block-glass"></div>
+            <div class="light-trail _1"></div>
+            <div class="light-trail _2"></div>
+            <div class="light-trail _3"></div>
+            <div class="light-trail _4"></div>
+          </div>
+          <div class="middle-block spin-blocks"></div>
+          <div class="bottom-block spin-blocks"></div>
+          <div class="ring ring_1 has-spinner"></div>
+          <div class="ring ring_2 has-spinner"></div>
+          <nav class="home-menu" id="home-menu" aria-label="Home Navigation">
+            <div class="menu-item _1" id="menu-item-portfolio" tabindex="0">
+              <div class="sparkles-wrap" id="sparkles-menu-1"></div>
+              <div class="block-glass"></div>
+              <span id="txt-menu-portfolio">PORTFOLIO</span>
+              <i class="line"></i>
+            </div>
+            <div class="menu-item _2" id="menu-item-about" tabindex="0">
+              <div class="sparkles-wrap" id="sparkles-menu-2"></div>
+              <div class="block-glass"></div>
+              <span id="txt-menu-about">ABOUT</span>
+              <i class="line"></i>
+            </div>
+            <div class="menu-item _3" id="menu-item-contact" tabindex="0">
+              <div class="sparkles-wrap" id="sparkles-menu-3"></div>
+              <div class="block-glass"></div>
+              <span id="txt-menu-contact">CONTACT</span>
+              <i class="line"></i>
+            </div>
+          </nav>
+          <button class="hamburger-menu-btn home-menu-btn" id="home-hamburger" type="button"
+            aria-label="Toggle Home Menu">
+            <div class="menu-button">
+              <b class="_1"></b>
+              <b class="_2"></b>
+              <b class="_3"></b>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 1: PORTFOLIO -->
+      <section class="page-view" id="page-portfolio">
+        <div class="portfolio-wrap">
+          <!-- Portfolio Submenu Tabs -->
+          <nav class="portfolio-submenu" id="portfolio-submenu" aria-label="Portfolio Categories">
+            <button class="pf-tab active" data-category="0" type="button" id="tab-tools">TOOLS</button>
+            <!-- <button class="pf-tab" data-category="1" type="button" id="tab-certification">CERTIFICATION</button> -->
+            <button class="pf-tab" data-category="2" type="button" id="tab-languages">LANGUAGES</button>
+            <button class="pf-tab" data-category="3" type="button" id="tab-projects">PROJECTS</button>
+            <!-- <button class="pf-tab" data-category="4" type="button" id="tab-Dev">DEV</button> -->
+            <button class="pf-tab" data-category="5" type="button" id="tab-websites">WEBSITE</button>
+            <button class="pf-tab" data-category="6" type="button" id="tab-resume">RESUME</button>
+          </nav>
+
+          <!-- Gallery Orbital Circular View Container -->
+          <div class="gallery-view-container preview-reveal" id="gallery-container">
+            <div class="all-thumbs-ring" id="all-thumbs-ring"></div>
+            <div class="preview-wrap" id="preview-wrap">
+              <div class="preview-image-wrap unshrink" id="preview-image-wrap">
+                <div class="shrink-mask"></div>
+                <img class="previous-image" id="preview-prev-img" src="" alt="" />
+                <img class="current-image" id="preview-current-img" src="" alt="Portfolio Preview" />
+              </div>
+              <div class="preview-ring has-spinner" id="preview-ring"></div>
+            </div>
+            <div class="thumbs-orbit-wrap" id="thumbs-orbit-wrap"></div>
+          </div>
+
+          <!-- Resume View Container -->
+          <div class="resume-view-container" id="resume-view-container" aria-hidden="true">
+            <div class="resume-card">
+              <div class="resume-header">
+                <div class="resume-identity">
+                  <div class="resume-avatar">
+                    <img src="images/Resume Photo.png" alt="Bhavesh Dave" />
+                  </div>
+                  <div class="resume-title-block">
+                    <h2>BHAVESH DAVE</h2>
+                    <p class="resume-role">Information Technology Undergraduate &bull; AI &amp; Software Engineering</p>
+                    <div class="resume-contact-row">
+                      <a href="mailto:bhaveshdave731@gmail.com">bhaveshdave731@gmail.com</a>
+                      <span class="resume-sep">&bull;</span>
+                      <a href="tel:+919479944886">+91 9479944886</a>
+                      <span class="resume-sep">&bull;</span>
+                      <a href="https://github.com/BhaveshDave09" target="_blank" rel="noreferrer">GitHub</a>
+                      <span class="resume-sep">&bull;</span>
+                      <a href="https://www.linkedin.com/in/bhaveshdave/" target="_blank" rel="noreferrer">LinkedIn</a>
+                    </div>
+                  </div>
+                </div>
+                <a class="resume-action-btn" id="resume-download-btn" href="Bhavesh_Dave_Resume.pdf" download="Bhavesh_Dave_Resume.pdf">DOWNLOAD RESUME</a>
+              </div>
+
+              <div class="resume-grid">
+                <div class="resume-col">
+                  <section class="resume-block">
+                    <h3>PROFILE</h3>
+                    <p>
+                      Information Technology undergraduate at Acropolis Institute of Technology &amp; Research, Indore,
+                      exploring AI and software engineering while building interactive web and mobile experiences.
+                    </p>
+                  </section>
+
+                  <section class="resume-block">
+                    <h3>EDUCATION</h3>
+                    <div class="resume-item">
+                      <div class="resume-item-title">Acropolis Institute of Technology &amp; Research, Indore</div>
+                      <div class="resume-item-sub">Undergraduate in Information Technology</div>
+                    </div>
+                  </section>
+
+                  <section class="resume-block">
+                    <h3>TECHNICAL SKILLS</h3>
+                    <div class="resume-skill-group">
+                      <span class="resume-skill-label">Languages</span>
+                      <div class="resume-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>C++</span>
+                        <span>Python</span>
+                      </div>
+                    </div>
+                    <div class="resume-skill-group">
+                      <span class="resume-skill-label">Tools &amp; Platforms</span>
+                      <div class="resume-tags">
+                        <span>FastAPI</span>
+                        <span>Flutter</span>
+                        <span>Supabase</span>
+                        <span>Firebase</span>
+                        <span>MongoDB</span>
+                        <span>GitHub</span>
+                        <span>Android Studio</span>
+                        <span>VS Code</span>
+                        <span>Cursor</span>
+                        <span>Antigravity</span>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="resume-col">
+                  <section class="resume-block">
+                    <h3>PROJECTS</h3>
+                    <div class="resume-item">
+                      <div class="resume-item-title">Portfolio Site</div>
+                      <div class="resume-item-sub">Space-themed interactive portfolio with orbital circular gallery &amp; planetary contact system.</div>
+                    </div>
+                    <div class="resume-item">
+                      <div class="resume-item-title">Atmosphere</div>
+                      <div class="resume-item-sub">Weather &amp; atmosphere web project.</div>
+                    </div>
+                    <div class="resume-item">
+                      <div class="resume-item-title">Birthday Website</div>
+                      <div class="resume-item-sub">Custom interactive birthday celebration web experience.</div>
+                    </div>
+                    <div class="resume-item">
+                      <div class="resume-item-title">Zoro</div>
+                      <div class="resume-item-sub">Themed character showcase project.</div>
+                    </div>
+                  </section>
+
+                  <section class="resume-block">
+                    <h3>CERTIFICATIONS</h3>
+                    <ul class="resume-list">
+                      <li>freeCodeCamp &mdash; Machine Learning</li>
+                      <li>Scaler &mdash; DBMS</li>
+                      <li>JPMorgan Chase &mdash; Software Engineering</li>
+                      <li>Red Hat &mdash; Java EE</li>
+                      <li>Infosys &mdash; Basics of Python &amp; Java for Beginners</li>
+                    </ul>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: ABOUT -->
+      <section class="page-view" id="page-about">
+        <div class="about-wrap">
+          <div class="about-content">
+            <!-- Developer Portrait with Dork Mode switch -->
+            <div class="about-image-wrap" id="about-image-wrap">
+              <div class="about-sparkles" id="about-sparkles"></div>
+              <div class="about-image-bg"></div>
+
+              <div class="about-images" id="about-images">
+                <img src="images/Resume Photo.png" alt="Bhavesh Dave" class="main-img" id="about-main-img" />
+                <img src="images/Minato by Bhaveshh.png" alt="Minato" class="dork-img" id="about-dork-img" />
+              </div>
+
+              <!-- Concentric Cyan Rings -->
+              <div class="about-ring ring-450"></div>
+              <div class="about-ring ring-610 has-spinner"></div>
+            </div>
+
+            <!-- Name -->
+            <div class="about-name">
+              <span id="about-dev-name">Bhavesh Dave</span>
+            </div>
+
+            <!-- Bio Cards -->
+            <div class="about-text-box light" id="about-resume-box">
+              <p id="about-resume-text">
+                I'm Bhavesh Dave, an Information Technology undergraduate at Acropolis Institute of Technology &
+                Research, Indore.
+                Somewhere between the mysteries of distant galaxies and the intelligence we build here on Earth, I found
+                my curiosity. Now, I'm exploring AI, and software engineering.
+                This is my mission log. Not a record of how far I've travelled, but how far my curiosity has taken me.
+              </p>
+            </div>
+
+            <div class="about-text-box light" id="about-site-box">
+              <p id="about-site-text">
+                Debugging the future, mapping the cosmos, and digging up the past. Just a time traveler with a keyboard,
+                a telescope, and a shovel.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: CONTACT -->
+      <section class="page-view" id="page-contact">
+        <div class="contact-wrap" id="contact-wrap">
+          <!-- Floating Tooltip -->
+          <div class="contact-tooltip" id="contact-tooltip">
+            <span id="contact-tooltip-text">LinkedIn</span>
+          </div>
+
+          <!-- Sparkles -->
+          <div class="contact-sparkles" id="contact-sparkles"></div>
+
+          <!-- Sun Shockwave Ripple -->
+          <div class="sun-shockwave" id="contact-shockwave"></div>
+
+          <!-- Interactive Sun -->
+          <div class="contact-sun" id="contact-sun" title="Click to pulse coronal shockwave"></div>
+
+          <!-- Planetary Orbits & Legends -->
+          <div class="orbits-wrap" id="orbits-wrap">
+            <!-- Left Legends -->
+            <div class="orbit-legend legend-github" data-planet="2" id="legend-github">
+              <span class="legend-text">GITHUB</span>
+              <span class="legend-line"></span>
+            </div>
+            <div class="orbit-legend legend-email" data-planet="3" id="legend-email">
+              <span class="legend-text">EMAIL</span>
+              <span class="legend-line"></span>
+            </div>
+
+            <!-- Right Legends -->
+            <div class="orbit-legend legend-phone right" data-planet="4" id="legend-phone">
+              <span class="legend-line"></span>
+              <span class="legend-text">PHONE</span>
+            </div>
+            <div class="orbit-legend legend-linkedin right" data-planet="1" id="legend-linkedin">
+              <span class="legend-line"></span>
+              <span class="legend-text">LINKEDIN</span>
+            </div>
+            <div class="orbit-legend legend-deviant right" data-planet="5" id="legend-deviant">
+              <span class="legend-line"></span>
+              <span class="legend-text">Area of Interests</span>
+            </div>
+
+            <!-- Orbit 1: LinkedIn (size 174px, speed 7s, #97ec04) -->
+            <div class="contact-orbit orbit-1" data-orbit-id="1">
+              <div class="orbit-spin spin-7s">
+                <div class="planet planet-1" data-planet-id="1" title="LinkedIn"></div>
+              </div>
+            </div>
+
+            <!-- Orbit 2: GitHub (size 308px, speed 18s, #00ee5a) -->
+            <div class="contact-orbit orbit-2" data-orbit-id="2">
+              <div class="orbit-spin spin-18s">
+                <div class="planet planet-2" data-planet-id="2" title="GitHub"></div>
+              </div>
+            </div>
+
+            <!-- Orbit 3: Email (size 438px, speed 10s, #00a95f) -->
+            <div class="contact-orbit orbit-3" data-orbit-id="3">
+              <div class="orbit-spin spin-10s">
+                <div class="planet planet-3" data-planet-id="3" title="Email"></div>
+              </div>
+            </div>
+
+            <!-- Orbit 4: Phone & AOI (size 650px, speed 28s, #009b5f) -->
+            <div class="contact-orbit orbit-4" data-orbit-id="4">
+              <div class="orbit-spin spin-28s">
+                <div class="planet planet-4" data-planet-id="4" title="Phone"></div>
+                <div class="planet planet-5" data-planet-id="5" title="Area of Interests"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js?v=12"></script>
+</body>
+
+</html>
